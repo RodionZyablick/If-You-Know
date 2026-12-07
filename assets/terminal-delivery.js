@@ -21,7 +21,7 @@
     if(!validId(id)) throw new Error('Сервер вернул некорректный адрес.');
     const u=new URL('./terminal.html',base);u.searchParams.set('gift',id);return u.href;
   }
-  function filelessUrl(draft, base){
+  function filelessUrl(draft, base, instance){
     const payload={...draft};
     checkOfflineStory(payload);
     if(payload.afterword){
@@ -32,7 +32,28 @@
     const bytes=new TextEncoder().encode(JSON.stringify(payload));
     if(bytes.length>4300)throw new Error('Письмо слишком длинное для ссылки без загрузки. Сократи текст или опубликуй обычную ссылку.');
     const fragment=btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-    const url=new URL('./terminal.html',base);url.hash='film='+fragment;return url.href;
+    const url=new URL('./terminal.html',base);
+    if(instance)url.searchParams.set('delivery',instance);
+    url.hash='film='+fragment;return url.href;
+  }
+  const messageKey=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/[^\p{Letter}\p{Number}]+/gu,' ').trim();
+  function giftMessages(data){
+    return (data.scenes||[]).flatMap(scene=>scene.lines||[]).concat(
+      data.story?.cover||'',data.afterword?.text||'',...(data.story?.envelopes||[]).map(row=>row.text||'')
+    ).map(value=>String(value).trim()).filter(messageKey);
+  }
+  function personalDelivery(data,examples=new Set()){
+    const recipient=String(data.recipient??'').trim();
+    if(!messageKey(recipient))throw new Error('Добавь имя или личное обращение в поле «Для кого» на вкладке «Сцены».');
+    const texts=giftMessages(data);
+    if(!texts.length)throw new Error('Добавь своё послание в одну из глав или в конверт.');
+    const personal=texts.find(value=>!examples.has(messageKey(value)));
+    if(!personal)throw new Error('Добавь хотя бы одну свою фразу. Сейчас в подарке только текст из примеров.');
+    const title=String(data.coverTitle||data.scenes?.find(scene=>scene.title?.trim())?.title||'Личное письмо').trim();
+    return {recipient,title,excerpt:personal.slice(0,96)+(personal.length>96?'…':'')};
+  }
+  function deliveryLabel(details){
+    return details?'Для '+details.recipient+' · '+details.title+' · «'+details.excerpt+'»':'';
   }
   function checkOfflineStory(data) {
     if (data.story?.envelopes?.some(row=>row.opensAt != null)) {
@@ -91,5 +112,5 @@
       'const button=document.getElementById("play"),main=document.querySelector("main");if(window.LoveGiftIntro&&data.data.intro&&data.data.intro.kind!=="none"){main.inert=true;window.LoveGiftIntro.mount(document.getElementById("intro"),{intro:data.data.intro,recipient:data.data.recipient,onComplete:function(){main.inert=false;button.focus()}})}' +
       'if(story)button.hidden=true;button.addEventListener("click",function(){this.hidden=true;controller.play()});</script></body></html>';
   }
-  return Object.freeze({ trackPath, embeddedJson, validId, isOldLink, giftUrl, filelessUrl, readFileless, safeMediaPath, formFor, photoSlots, checkFile, checkOfflineStory, standalone });
+  return Object.freeze({ trackPath, embeddedJson, validId, isOldLink, giftUrl, filelessUrl, readFileless, safeMediaPath, formFor, photoSlots, giftMessages, messageKey, personalDelivery, deliveryLabel, checkFile, checkOfflineStory, standalone });
 });

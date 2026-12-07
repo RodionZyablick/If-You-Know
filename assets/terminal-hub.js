@@ -223,7 +223,7 @@
         else (el('th-side-caption')||filmBox).scrollIntoView({block:'start'});
         controller.play();
       },
-      onPublish:publish,onTextLink:()=>({url:offlineLink(draft)}),onDownload:download,onClose:returnCover,
+      onPublish:()=>publish(),onTextLink:()=>offlineLink(draft),onDownload:download,onClose:returnCover,
       onRecipientPreview:startLocalPreview,
       onSaveProject:projectRequested?undefined:saveProject,
       onRestoreProject:projectRequested?undefined:restoreProject,
@@ -256,9 +256,21 @@
   }
   const previewSharePanel=el('th-preview-share');
   let previewLinkData=null,previewSharing=false;
+  let sampleMessages;
+  function identifyGift(data){
+    if(!sampleMessages){
+      const defaults=[previousExample,window.LoveGiftExample?.data(),storyModel?.starter()];
+      for(const item of moments?.items||[])defaults.push(moments.draft(item));
+      const languages=Object.keys(presets?.languages||{ru:true});
+      for(const item of presets?.list||[])for(const language of languages)defaults.push(presets.compose({preset:item.id,language}));
+      sampleMessages=new Set(defaults.filter(Boolean).flatMap(D.giftMessages).map(D.messageKey));
+    }
+    return D.personalDelivery(data,sampleMessages);
+  }
   function offlineLink(data){
+    const identity=identifyGift(data);
     if(studio?.getDelivery?.().protected)throw new Error('Для отдельного кода нужна опубликованная ссылка.');
-    return D.filelessUrl(data,location.href);
+    return {kind:'lite',url:D.filelessUrl(data,location.href,window.crypto?.randomUUID?.()),identity};
   }
   function renderPreviewShare(){
     if(!previewSharePanel||!localPreview)return;
@@ -278,6 +290,8 @@
       code.hidden=!previewLinkData?.accessCode;
       code.textContent=previewLinkData?.accessCode?'Код открытия: '+previewLinkData.accessCode+' · Передай его отдельно.':'';
     }
+    const label=el('th-preview-identity');
+    if(label)label.textContent=D.deliveryLabel(previewLinkData?.identity);
     el('th-preview-link-result').hidden=!previewLinkData;
     if(previewLinkData){
       el('th-preview-link').value=previewLinkData.url;
@@ -310,7 +324,7 @@
     const status=el('th-preview-share-status');
     alertAt(status,kind==='hosted'?'Публикую отдельную копию подарка…':'');
     try{
-      previewLinkData=kind==='hosted'?await publish():{kind:'lite',url:offlineLink(localPreview.movie.data)};
+      previewLinkData=kind==='hosted'?await publish(localPreview.movie.data):offlineLink(localPreview.movie.data);
       renderPreviewShare();
       el('th-preview-copy').focus({preventScroll:true});
       alertAt(status,kind==='hosted'?'Короткая ссылка готова. Её можно отозвать.':'Ссылка готова. Вложений в ней нет; отозвать её нельзя.');
@@ -659,18 +673,19 @@
     await transmit(endpoint+'/'+encodeURIComponent(id),{method:'DELETE',headers:{Authorization:'Bearer '+token}});
     const items=persistentRevocations();delete items[id];saveRevocations(items);renderPublications();
   }
-  async function publish() {
+  async function publish(data=copy(draft)) {
+    const identity=identifyGift(data);
     if(!enabled)throw new Error('Онлайн-публикация сейчас недоступна.');
-    const story=draft.story;
-    const card={subtitle:story?.cardDate,signature:draft.signature};
+    const story=data.story;
+    const card={subtitle:story?.cardDate,signature:data.signature};
     const delivery=story?studio?.getDelivery?.():null;
-    const result=await transmit(endpoint,{method:'POST',body:D.formFor(draft,files.audio,files.photo,momentFiles,files.voice,delivery,[files.voice2,files.voice3])});
+    const result=await transmit(endpoint,{method:'POST',body:D.formFor(data,files.audio,files.photo,momentFiles,files.voice,delivery,[files.voice2,files.voice3])});
     const href=D.giftUrl(result.id,location.href);
     const items=persistentRevocations();
     if(typeof result.revokeToken==='string'){
-      items[result.id]={token:result.revokeToken,expiresAt:result.expiresAt,accessCode:result.accessCode,replies:story?.replies,card,...(namedMeta?{projectId:namedMeta.id}:{})};saveRevocations(items);renderPublications(true);
+      items[result.id]={token:result.revokeToken,expiresAt:result.expiresAt,accessCode:result.accessCode,replies:story?.replies,card,identity,...(namedMeta?{projectId:namedMeta.id}:{})};saveRevocations(items);renderPublications(true);
     }
-    return {url:href,expiresAt:result.expiresAt,accessCode:result.accessCode,revoke:()=>revoke(result.id,result.revokeToken)};
+    return {url:href,identity,expiresAt:result.expiresAt,accessCode:result.accessCode,revoke:()=>revoke(result.id,result.revokeToken)};
   }
   function renderPublications(reveal=false) {
     document.getElementById('th-saved-links')?.remove();
@@ -689,7 +704,9 @@
         const url=new URL('./',location.href);url.searchParams.set('gift',id);
         downloadBlob(new Blob([window.LoveGiftQR.card(url.href,item.card)],{type:'image/svg+xml'}),'Если-бы-ты-знала-открытка.svg');
       }catch(e){qr.textContent=e.message;}});
-      p.append(a,' ',qr,' ',button);
+      const label=document.createElement('strong');
+      label.textContent=(D.deliveryLabel(item.identity)||'Ранее опубликованный подарок')+' · '+id.slice(-6);
+      p.append(label,document.createElement('br'),a,' ',qr,' ',button);
       if(item.accessCode){
         const code=document.createElement('span');
         code.textContent=' Код открытия: '+item.accessCode;

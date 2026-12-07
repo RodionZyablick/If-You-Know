@@ -474,6 +474,7 @@
             <div class="td-published" data-td="published" hidden>
               <p class="td-help" data-td="publication-code" hidden></p>
               <label>Ссылка для получателя <input type="url" readonly data-td="public-url" spellcheck="false"></label>
+              <p class="td-help" data-td="hosted-identity"></p>
               <p class="td-help td-snapshot-note" id="td-hosted-snapshot" data-td="hosted-snapshot"></p>
               <p class="td-help td-snapshot-old" id="td-hosted-old" data-td="hosted-old" hidden>Предыдущая версия. Для последних правок опубликуй новую ссылку.</p>
               <div class="td-file-row td-share-actions" aria-describedby="td-hosted-snapshot td-hosted-old">
@@ -493,6 +494,7 @@
             <button type="button" class="td-button" data-td="text-link">Ссылка без загрузки файлов</button>
             <p class="td-help" role="status" data-td="text-link-status"></p>
             <div class="td-published" data-td="text-link-result" hidden>
+              <p class="td-help" data-td="text-identity"></p>
               <label>Лёгкая ссылка <input type="url" readonly data-td="text-url" spellcheck="false"></label>
               <p class="td-help td-snapshot-note" id="td-text-snapshot">В этой ссылке нет вложений: фото, своей музыки или голоса.</p>
               <p class="td-help td-snapshot-old" id="td-text-old" data-td="text-old" hidden>Предыдущая версия. Собери лёгкую ссылку заново, чтобы включить правки.</p>
@@ -883,8 +885,11 @@
       at('text-old').hidden = !textLinkResult || textLinkRevision===revision;
       for(const [key,url] of [['hosted',published?.url],['text',textLinkResult]]) {
         const button=at('share-'+key);
-        button.hidden=!url||!canShareURL(url);
+        const current=key==='hosted'?published?.revision===revision:textLinkRevision===revision;
+        button.hidden=!url||!current||!canShareURL(url);
         button.disabled=sharing;
+        at('telegram-'+key).hidden=!current;
+        at(key==='hosted'?'copy-url':'copy-text-url').disabled=!current;
       }
     }
     function markPreviousLinks() {
@@ -1993,7 +1998,7 @@
     async function shareCreatedLink(kind) {
       const hosted=kind==='hosted';
       const url=hosted?published?.url:textLinkResult;
-      if(!url || sharing || !canShareURL(url))return;
+      if(!url || sharing || !canShareURL(url) || (hosted?published?.revision:textLinkRevision)!==revision)return;
       const status=at(hosted?'publish-status':'text-link-status');
       const current=()=>!stopped&&url===(hosted?published?.url:textLinkResult);
       sharing=true;updateShareActions();
@@ -2020,6 +2025,7 @@
         if (!result.url) throw new Error('Не удалось получить ссылку для получателя.');
         const url = safeURL(result.url);
         published = {...result,url,revision:publishedRevision};
+        at('hosted-identity').textContent=global.LoveTerminalDelivery?.deliveryLabel(result.identity)||'';
         at('hosted-snapshot').textContent=attachments.length
           ? 'В этом подарке есть вложения: '+attachments.join(', ')+'.'
           : 'В этом подарке только текст и настройки, без личных файлов.';
@@ -2043,7 +2049,7 @@
       }
     });
     event(at('copy-url'),'click',async () => {
-      if (!published) return;
+      if (!published || published.revision!==revision) return;
       try {
         await global.navigator.clipboard.writeText(published.url);
         at('publish-status').textContent = 'Ссылка скопирована.';
@@ -2063,6 +2069,7 @@
         const raw = typeof output === 'string' ? output : output?.url;
         if (!raw) throw new Error('Не удалось собрать лёгкую ссылку.');
         textLinkResult = safeURL(raw);
+        at('text-identity').textContent=global.LoveTerminalDelivery?.deliveryLabel(output?.identity)||'';
         textLinkRevision=selectedRevision;
         at('telegram-text').href=telegramURL(textLinkResult);
         at('text-url').value = textLinkResult;
@@ -2074,7 +2081,7 @@
       } finally { if (!stopped) { textLinkBusy = false; drawPublish(); } }
     });
     event(at('copy-text-url'),'click',async () => {
-      if (!textLinkResult) return;
+      if (!textLinkResult || textLinkRevision!==revision) return;
       try {
         await global.navigator.clipboard.writeText(textLinkResult);
         if (!stopped) at('text-link-status').textContent = 'Ссылка скопирована.';
