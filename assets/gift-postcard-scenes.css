@@ -216,3 +216,12 @@
 @media(prefers-reduced-motion:reduce) {
   .pl-bench.pl-open .pl-bench-print { opacity:1; transform:rotate(-5deg); }
 }
+
+.pl-watermark {
+  margin: 0.75rem 0 0;
+  color: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  opacity: 0.72;
+  text-align: end;
+}

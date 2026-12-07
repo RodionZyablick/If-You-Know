@@ -3,7 +3,7 @@
 const scope=new URL(self.registration.scope);
 const BASE=scope.pathname;
 const PREFIX='love-pages:'+scope.href+':';
-const CACHE=PREFIX+'love-shell-v29';
+const CACHE=PREFIX+'love-shell-v30';
 const pages=new Set(["/","/index.html","/classic.html","/terminal.html","/collection.html","/objects.html","/music.html","/postcards.html","/letters.html","/gallery.html","/poetry.html","/projects.html"]);
 const shell=["/","/index.html","/classic.html","/terminal.html","/collection.html","/objects.html","/music.html","/postcards.html","/letters.html","/gallery.html","/poetry.html","/projects.html","/app.webmanifest","/assets/app-icon-192.png","/assets/app-icon-512.png"];
 self.addEventListener('install',event=>{

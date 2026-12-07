@@ -72,7 +72,7 @@
   if(!received)root.append(tabs);
   const panel=node('div','pl-panel');
   const frame=node('div','pl-frame');
-  frame.append(title,scene,bar);
+  frame.append(title,scene,bar,node('p','pl-watermark','Если бы ты знала'));
   panel.append(frame);
   if(!received)panel.append(options);
   root.append(panel,status);

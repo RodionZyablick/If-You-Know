@@ -105,7 +105,7 @@
   }
   function standalone({ css, player, data, audioUrl, photoUrl, momentUrls, voiceUrl, extraVoiceUrls }) {
     return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Если бы ты знала</title>' +
-      '<style>'+css.replace(/<\/style/gi,'<\\/style')+'</style><body><main class="th-standalone"><button type="button" id="play" class="th-btn th-primary">Смотреть фильм</button><div id="film"></div></main><div id="intro"></div>' +
+      '<style>'+css.replace(/<\/style/gi,'<\\/style')+'</style><body><main class="th-standalone"><button type="button" id="play" class="th-btn th-primary">Смотреть фильм</button><div id="film"></div><p class="th-watermark">Если бы ты знала</p></main><div id="intro"></div>' +
       '<script id="payload" type="application/json">'+embeddedJson({data,audioUrl,photoUrl,momentUrls,voiceUrl,extraVoiceUrls})+'</script>' +
       '<script>'+player.replace(/<\/script/gi,'<\\/script')+'</script><script>' +
       'const data=JSON.parse(document.getElementById("payload").textContent);const dest=document.getElementById("film");const story=data.data.story&&window.LoveGiftStory;const controller=story?window.LoveGiftStory.mount(dest,data):window.LoveTerminalFilm.mount(dest,data);' +

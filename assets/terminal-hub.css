@@ -144,3 +144,14 @@ body:has(.th-authoring:not([hidden]), .th-quick:not([hidden])) {
 .th-preview-choices a{text-decoration:none;display:inline-flex;align-items:center}
 @media(max-width:630px){.th-preview-bar{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:460px){.th-preview-actions>*,.th-preview-choices>*{flex:1 1 100%;width:100%;justify-content:center}}
+
+.th-watermark {
+  display: none;
+  margin: 1rem 0;
+  color: var(--th-dim);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  text-align: end;
+}
+.th-receiver .th-watermark,
+.th-standalone .th-watermark { display: block; }
