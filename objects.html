@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151016"><meta name="referrer" content="no-referrer">
+<meta name="description" content="Выбери 3D-модель, оформи её и добавь в личное письмо.">
+<title>3D-ателье · Если бы ты знала</title>
+<link rel="icon" href="./assets/favicon.svg"><link rel="manifest" href="./app.webmanifest">
+<link rel="stylesheet" href="./assets/gift-labs.css"><link rel="stylesheet" href="./assets/gift-objects.css"><link rel="stylesheet" href="./assets/gift-type-v18.css"><link rel="stylesheet" href="./assets/gift-object-atelier.css">
+<script defer src="./assets/gift-catalog.js"></script><script defer src="./assets/gift-objects.js"></script><script defer src="./assets/gift-object-finishes.js"></script><script defer src="./assets/gift-labs.js"></script><script defer src="./assets/gift-pwa.js"></script>
+</head>
+<body class="gl gla" data-lab="objects">
+<header class="gl-wrap gl-header gla-header">
+ <a href="./" class="gl-brand"><span aria-hidden="true">✧</span> Если бы ты знала</a>
+ <nav aria-label="Разделы"><a href="./letters.html">Письма</a><a href="./poetry.html">Стихи</a><a href="./terminal.html?studio=1">Студия писем</a></nav>
+</header>
+<main class="gl-wrap">
+ <header class="gla-lead"><p class="gl-kicker">Мастерская форм</p><h1>3D-<em>ателье</em></h1><p>Выбери модель, примеряй готовые оформления или настрой вручную. Результат можно сразу взять в письмо.</p></header>
+ <section class="gl-objects gla-workbench" id="gl-workbench" aria-label="Рабочая сцена">
+  <div class="gl-object-showcase">
+   <div class="gla-stage-top"><span class="gla-indicator" aria-hidden="true"></span><span>Просмотр модели</span><span class="gla-stage-kind" id="gl-view-type">Каркас</span></div>
+   <div class="gl-object-preview" id="gl-object"></div>
+   <div class="gla-stage-bottom"><div><strong id="gl-model-caption">Сердце</strong><p>Поверни пальцем, мышью или стрелками.</p></div><button type="button" class="gl-btn gla-pause" id="gl-pause" aria-pressed="false">Пауза</button></div>
+   <p class="gl-status" id="gl-object-status" role="status" hidden></p>
+  </div>
+  <div class="gl-object-controls gla-controls">
+   <div class="gla-control-title"><p class="gl-kicker">Параметры сцены</p><h2>Настрой модель</h2></div>
+   <div class="gla-model-fields">
+    <label for="gl-object-search">Поиск по моделям<input type="search" id="gl-object-search" placeholder="Например, фонарь" autocomplete="off"></label>
+    <label for="gl-model">Модель<select id="gl-model"></select></label>
+    <p id="gl-model-results" class="gla-model-results" role="status" hidden></p>
+   </div>
+   <fieldset class="gl-render-choice"><legend>Отрисовка</legend>
+    <label><input type="radio" name="gl-render" value="wire" checked><span>Каркас</span></label>
+    <label><input type="radio" name="gl-render" value="voxel"><span>Блоки</span></label>
+    <label><input type="radio" name="gl-render" value="cartoon"><span>Мульт</span></label>
+   </fieldset>
+   <details class="gla-render-extra" id="gl-more-styles">
+    <summary><span>Ещё 10 стилей</span><small id="gl-extra-selected" hidden></small></summary>
+    <div class="gla-render-groups">
+     <fieldset class="gl-render-choice gla-extra-choice"><legend>Рисунок и графика</legend>
+      <label><input type="radio" name="gl-render" value="ink"><span>Тушь</span></label>
+      <label><input type="radio" name="gl-render" value="blueprint"><span>Чертёж</span></label>
+      <label><input type="radio" name="gl-render" value="paper"><span>Слоёная бумага</span></label>
+      <label><input type="radio" name="gl-render" value="cel"><span>Сел-шейдинг</span></label>
+     </fieldset>
+     <fieldset class="gl-render-choice gla-extra-choice"><legend>Материалы</legend>
+      <label><input type="radio" name="gl-render" value="porcelain"><span>Фарфор</span></label>
+      <label><input type="radio" name="gl-render" value="metal"><span>Полированный металл</span></label>
+      <label><input type="radio" name="gl-render" value="wood"><span>Резное дерево</span></label>
+      <label><input type="radio" name="gl-render" value="obsidian"><span>Обсидиан</span></label>
+     </fieldset>
+     <fieldset class="gl-render-choice gla-extra-choice"><legend>Свет</legend>
+      <label><input type="radio" name="gl-render" value="neon"><span>Неон</span></label>
+      <label><input type="radio" name="gl-render" value="stained"><span>Витраж</span></label>
+     </fieldset>
+    </div>
+   </details>
+   <div class="gla-pair">
+    <label for="gl-loop">Движение<select id="gl-loop"><option value="drift">Дрейф</option><option value="spin">Оборот</option><option value="rock">Качание</option><option value="float">Парение</option><option value="still">Стоп-кадр</option></select></label>
+    <label for="gl-color">Цвет<input type="color" value="#f5ae9e" id="gl-color"></label>
+   </div>
+   <a class="gl-btn gl-primary" id="gl-open" href="./terminal.html?studio=1">Вставить в письмо</a>
+  </div>
+ </section>
+ <section class="gla-finishes" id="gl-finishes" aria-labelledby="gl-finishes-heading" hidden>
+  <div class="gla-finishes-top">
+   <div><p class="gl-kicker">Коллекция оформлений</p><h2 id="gl-finishes-heading">Один объект, разное настроение.</h2><p>Каждое оформление задаёт отрисовку, цвет и движение. Выбранная модель остаётся той же.</p></div>
+   <label for="gl-finish-family">Коллекция<select id="gl-finish-family"><option value="all">Все оформления</option></select></label>
+  </div>
+  <div class="gla-finish-grid" id="gl-finish-grid" role="group" aria-label="Подборка оформлений"></div>
+  <div class="gla-finish-bottom"><span id="gl-finish-count"></span><a href="#gl-workbench">К модели</a><button type="button" id="gl-finish-more" class="gl-btn">Показать ещё</button></div>
+  <p id="gl-finish-status" class="gla-finish-status" role="status"></p>
+ </section>
+ <details class="gla-extras"><summary>Внешняя подборка для вдохновения</summary>
+  <section class="gl-archive" aria-label="Коллекция Poly Pizza">
+   <p>Три модели из Poly Pizza с пометкой CC0. Откроются на сайте архива. Для текущего письма используй модели из ателье выше.</p>
+   <ul>
+    <li><a href="https://poly.pizza/m/BJS8VvgPkQ" target="_blank" rel="noopener noreferrer">Конверт</a><span>Isa Lousberg</span></li>
+    <li><a href="https://poly.pizza/m/CtHBJ1ufeW" target="_blank" rel="noopener noreferrer">Фонарь</a><span>Kay Lousberg</span></li>
+    <li><a href="https://poly.pizza/m/LVg3ynJDxa" target="_blank" rel="noopener noreferrer">Подарок</a><span>CreativeTrio</span></li>
+   </ul>
+  </section>
+ </details>
+ <noscript><p>Для 3D-ателье нужен JavaScript.</p></noscript>
+</main>
+</body>
+</html>

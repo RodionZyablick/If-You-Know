@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#151023">
+  <title>Живые открытки · Если бы ты знала</title>
+  <meta name="description" content="50 дизайнов для твоих слов. Собери личную открытку и скачай её как зацикленный GIF.">
+  <link rel="stylesheet" href="./assets/gift-postcard.css">
+  <link rel="stylesheet" href="./assets/gift-postcard-scenes.css">
+  <script defer src="./assets/gift-postcard-scenes.js"></script>
+  <script src="./assets/gift-postcard-gif.js" defer></script>
+  <script src="./assets/gift-postcard-library.js" defer></script>
+  <script src="./assets/gift-postcard.js" defer></script>
+<link rel="stylesheet" href="./assets/gift-type-v18.css">
+</head>
+<body>
+  <header class="pc-nav"><a class="pc-back" href="./"><span aria-hidden="true">‹</span> Если бы ты знала</a><a class="pc-nav-studio" href="./terminal.html?studio=1">Студия писем</a></header>
+  <main>
+    <header class="pc-intro"><p>МАСТЕРСКАЯ ОТКРЫТОК</p><h1>Живые <em>открытки<span>.</span></em></h1><p>Приоткрой дверь, подели пирог или найди своё фото за запотевшим стеклом. Ниже можно собрать открытку в GIF.</p></header>
+    <section class="pl-library" id="live-cards" aria-labelledby="pl-library-title">
+      <h2 id="pl-library-title">Открытки с сюжетом</h2>
+      <div data-pc-live></div>
+    </section>
+    <noscript><p>Для интерактивных открыток и сборки GIF включи JavaScript.</p></noscript>
+    <section class="pc-collection" aria-labelledby="pc-collection-title" id="pc-collection" hidden>
+      <div class="pc-collection-head">
+        <div><p class="pc-kicker">ДЕСЯТЬ КОЛЛЕКЦИЙ</p><h2 id="pc-collection-title">Витрина открыток</h2></div>
+        <label for="pc-family">Стиль<select id="pc-family"><option value="all">Все стили</option></select></label>
+      </div>
+      <div id="pc-gallery" class="pc-gallery" role="group" aria-label="Шаблоны открыток"></div>
+      <div class="pc-gallery-foot"><span id="pc-template-count" role="status"></span><button type="button" id="pc-more" hidden>Показать ещё</button></div>
+    </section>
+    <div class="pc-grid" id="pc-editor">
+      <section class="pc-controls" aria-label="Редактор открытки">
+        <h2>Твоя открытка</h2>
+        <p class="pc-chosen"><span id="pc-selected">Орбита</span><a href="#pc-collection">Сменить дизайн</a></p>
+        <div class="pc-modes" role="group" aria-label="Стиль открытки">
+          <button type="button" data-style="sky" aria-pressed="true"><span class="pc-mark">✶</span><span>Орбита<small>Письмо из другой галактики</small></span></button>
+          <button type="button" data-style="press" aria-pressed="false"><span class="pc-mark">❧</span><span>Гербарий<small>Слова между страницами</small></span></button>
+        </div>
+        <div class="pc-field-head"><label for="pc-line">Твои слова</label><span id="pc-count" class="pc-count"></span></div>
+        <textarea id="pc-line" maxlength="100" rows="3" aria-describedby="pc-count">Даже на другой орбите я бы всё равно нашёл тебя.</textarea>
+        <div class="pc-message-tools"><button type="button" id="pc-suggest" class="pc-text-button" hidden><span aria-hidden="true">✶</span> Подставить вариант</button><a class="pc-jump" href="#pc-preview">К предпросмотру</a></div>
+        <label for="pc-by">Подпись <small>необязательно</small></label>
+        <input id="pc-by" type="text" maxlength="24" placeholder="От меня тебе">
+        <p class="pc-note">GIF без звука · плавная петля · работает без загрузки твоего текста на сервер</p>
+      </section>
+      <section id="pc-preview" class="pc-stage" aria-labelledby="pc-preview-title">
+        <div class="pc-stage-cap"><h2 id="pc-preview-title">Предпросмотр</h2><span aria-hidden="true">360 × 460</span></div>
+        <canvas id="pc-canvas" width="360" height="460" aria-label="Открытка «Орбита»" role="img"></canvas>
+        <div class="pc-actions">
+          <button id="pc-motion" type="button" aria-pressed="false">Остановить анимацию</button>
+          <button id="pc-export" class="pc-primary" type="button">Собрать GIF</button>
+          <a id="pc-save" class="pc-primary" download="otkrytka.gif" hidden>Скачать GIF</a>
+        </div>
+        <p id="pc-status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+  <footer><span>ОТКРЫТКА СОБИРАЕТСЯ НА ТВОЁМ УСТРОЙСТВЕ</span><a href="./">На главную</a></footer>
+</body>
+</html>

@@ -1,0 +1,28 @@
+/* Film support layers only. The compositor owns all animation, controls remain above. */
+.lgl-stage{position:absolute;inset:0;overflow:hidden;isolation:isolate;pointer-events:none;user-select:none;contain:paint}
+.lgl-stage[data-loop="none"]{display:none}
+.lgl-part{position:absolute;display:block;pointer-events:none;animation-duration:var(--lgl-duration);animation-delay:var(--lgl-offset);animation-iteration-count:infinite;animation-play-state:paused}
+.lgl-stage[data-playing="true"] .lgl-part{animation-play-state:running}
+.lgl-stage[data-loop="aurora"]{opacity:.76;mask-image:linear-gradient(112deg,#0004,#000 52%)}
+.lgl-stage[data-loop="aurora"] .lgl-part{inset:auto;width:75%;height:82%;left:-9%;top:-38%;border-radius:48%;transform-origin:66% 68%;background:radial-gradient(ellipse at 55% 64%,#4b9a8775,#4b9a8738 28%,#4b9a8700 69%);animation-name:lgl-aurora;animation-timing-function:ease-in-out;animation-direction:alternate}
+.lgl-stage[data-loop="aurora"] .lgl-part[data-tone="1"]{left:35%;top:10%;background:radial-gradient(ellipse at 55% 50%,#8b57b16b,#8b57b136 30%,#8b57b100 70%);animation-direction:alternate-reverse}
+.lgl-stage[data-loop="aurora"] .lgl-part[data-tone="2"]{left:9%;top:26%;background:radial-gradient(ellipse at 55% 50%,#4d67a269,#4d67a233 24%,#4d67a200 67%)}
+@keyframes lgl-aurora{from{transform:translate(-4%,-3%) rotate(-20deg) scale(.98)}to{transform:translate(24%,7%) rotate(10deg) scale(1.16)}}
+.lgl-stage[data-loop="rain"]{opacity:.52;mask-image:linear-gradient(100deg,#0004,#000)}
+.lgl-stage[data-loop="rain"] .lgl-part{width:1px;height:var(--lgl-sz);left:var(--lgl-x);top:0;background:linear-gradient(#abc9ec00,#b3cdf09b);opacity:var(--lgl-opacity);animation-name:lgl-rain;animation-timing-function:linear}
+@keyframes lgl-rain{from{transform:translate(28px,-14vh) rotate(15deg)}to{transform:translate(-88px,75vh) rotate(15deg)}}
+.lgl-stage[data-loop="petals"]{opacity:.55;mask-image:linear-gradient(90deg,#0006,#000)}
+.lgl-stage[data-loop="petals"] .lgl-part{width:var(--lgl-sz);height:calc(var(--lgl-sz)*.66);left:var(--lgl-x);top:0;border-radius:10% 65% 20% 70%;background:#d497a8;opacity:var(--lgl-opacity);animation-name:lgl-petal;animation-timing-function:linear}
+.lgl-stage[data-loop="petals"] .lgl-part[data-tone="1"]{background:#eeb4a7}
+.lgl-stage[data-loop="petals"] .lgl-part[data-tone="2"]{background:#a46e9b}
+@keyframes lgl-petal{0%{transform:translate(-12px,-8vh) rotate(var(--lgl-spin)) scale(.9)}50%{transform:translate(var(--lgl-drift),33vh) rotate(calc(var(--lgl-spin) + 96deg)) scaleX(.5)}100%{transform:translate(-60px,78vh) rotate(calc(var(--lgl-spin) + 220deg)) scale(.98)}}
+.lgl-stage[data-loop="fireflies"]{opacity:.67;mask-image:linear-gradient(100deg,#0006,#000)}
+.lgl-stage[data-loop="fireflies"] .lgl-part{height:var(--lgl-sz);width:var(--lgl-sz);left:var(--lgl-x);top:var(--lgl-y);border-radius:50%;background:#dfc099;box-shadow:0 0 7px 2px #f6b88465;opacity:var(--lgl-opacity);animation-name:lgl-firefly;animation-direction:alternate;animation-timing-function:ease-in-out}
+.lgl-stage[data-loop="fireflies"] .lgl-part[data-tone="1"]{background:#cfbbc8;box-shadow:0 0 7px 2px #db9ac65c}
+@keyframes lgl-firefly{from{transform:translate(-10px,12px) scale(.7);opacity:.28}to{transform:translate(var(--lgl-drift),-24px) scale(1);opacity:var(--lgl-opacity)}}
+.lgl-stage[data-loop="film"] .lgl-part{inset:-30%;opacity:.35;animation-name:lgl-film;animation-direction:alternate;animation-timing-function:ease-in-out;background:repeating-linear-gradient(0deg,#120d1400 0 3px,#01000141 4px,#120d1400 5px)}
+.lgl-stage[data-loop="film"] .lgl-part[data-tone="1"]{opacity:.35;background:radial-gradient(ellipse at 80% 32%,#b86a4c50,transparent 52%);animation-direction:alternate-reverse}
+.lgl-stage[data-loop="film"] .lgl-part[data-tone="2"]{opacity:.28;background:radial-gradient(ellipse at 12% 74%,#755c8f35,transparent 45%);animation-direction:alternate}
+@keyframes lgl-film{from{transform:translate(-2%,1%) rotate(-1.8deg)}to{transform:translate(2%,-1%) rotate(1.8deg)}}
+@media (max-width:680px){.lgl-stage[data-loop="rain"],.lgl-stage[data-loop="petals"]{opacity:.36}.lgl-stage[data-loop="rain"] .lgl-part:nth-child(n+15),.lgl-stage[data-loop="petals"] .lgl-part:nth-child(n+9){display:none}}
+@media (prefers-reduced-motion:reduce){.lgl-part{animation-play-state:paused!important}}

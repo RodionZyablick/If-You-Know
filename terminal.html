@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121013">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Личный подарок в форме короткого фильма. Свои слова, музыка и финальный кадр.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Если бы ты знала">
+<meta property="og:description" content="Открой, когда будет минутка. Внутри короткий фильм.">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<title>Если бы ты знала · Студия личных фильмов</title>
+<link rel="manifest" href="./app.webmanifest">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/terminal-hub.css">
+<link rel="stylesheet" href="./assets/terminal-film.css">
+<link rel="stylesheet" href="./assets/gift-film-editions.css">
+<link rel="stylesheet" href="./assets/gift-objects.css">
+<link rel="stylesheet" href="./assets/gift-loops.css">
+<link rel="stylesheet" href="./assets/gift-stickers.css">
+<link rel="stylesheet" href="./assets/terminal-studio.css">
+<link rel="stylesheet" href="./assets/gift-intro.css">
+<link rel="stylesheet" href="./assets/gift-letter-custom.css">
+<link rel="stylesheet" href="./assets/gift-story.css">
+<link rel="stylesheet" href="./assets/gift-projects.css">
+<script defer src="./assets/gift-catalog.js"></script>
+<script defer src="./assets/gift-variant.js"></script>
+<script defer src="./assets/gift-film-editions.js"></script>
+<script defer src="./assets/gift-letter-afterhours.js"></script>
+<script defer src="./assets/gift-letter-scripts.js"></script>
+<script defer src="./assets/gift-presets.js"></script>
+<script defer src="./assets/gift-objects.js"></script>
+<script defer src="./assets/gift-loops.js"></script>
+<script defer src="./assets/gift-stickers.js"></script>
+<script defer src="./assets/gift-letter-custom.js"></script>
+<script defer src="./assets/gift-story-data.js"></script>
+<script defer src="./assets/gift-story.js"></script>
+<script defer src="./assets/terminal-film.js"></script>
+<script defer src="./assets/gift-object-finishes.js"></script>
+<script defer src="./assets/terminal-studio.js"></script>
+<script defer src="./assets/terminal-delivery.js"></script>
+<script defer src="./assets/gift-vault.js"></script>
+<script defer src="./assets/gift-project-autosave.js"></script>
+<script defer src="./assets/gift-intro.js"></script>
+<script defer src="./assets/gift-qr.js"></script>
+<script defer src="./assets/gift-video.js"></script>
+<script defer src="./assets/gift-preflight.js"></script>
+<script defer src="./assets/gift-photo-batch.js"></script>
+<script defer src="./assets/gift-photo-prepare.js"></script>
+<script defer src="./assets/gift-example.js"></script>
+<script defer src="./assets/gift-moments.js"></script>
+<script defer src="./assets/terminal-hub.js"></script>
+<script defer src="./assets/gift-pwa.js"></script>
+<link rel="stylesheet" href="./assets/gift-type-v18.css">
+</head>
+<body>
+<header class="th-head th-wrap" id="th-header"><a class="th-brand" href="./"><span aria-hidden="true">♡</span> Если бы ты знала</a><button class="th-nav" id="th-nav" type="button">Открыть студию</button></header>
+<aside class="th-preview-bar th-wrap" id="th-preview-bar" hidden aria-label="Проверка письма перед отправкой">
+  <div><strong>Вид получателя</strong><span>Локальный предпросмотр. Ничего не опубликовано.</span></div>
+  <div class="th-preview-actions">
+   <button class="th-nav" id="th-preview-exit" type="button">Вернуться к редактированию</button>
+   <button class="th-nav th-primary" id="th-preview-send" type="button" aria-controls="th-preview-share" aria-expanded="false">Поделиться</button>
+  </div>
+  <section class="th-preview-share" id="th-preview-share" hidden aria-label="Ссылка для получателя">
+   <p id="th-preview-share-info">Короткая ссылка работает 30 дней. Письмо увидит любой, у кого есть ссылка.</p>
+   <div class="th-preview-choices">
+    <button class="th-nav th-primary" id="th-preview-hosted" type="button" hidden>Опубликовать короткую ссылку</button>
+    <button class="th-nav" id="th-preview-lite" type="button">Ссылка без загрузки</button>
+    <button class="th-nav" id="th-preview-other" type="button">Другие способы</button>
+   </div>
+   <p id="th-preview-share-status" role="status" hidden></p>
+   <div class="th-preview-result" id="th-preview-link-result" hidden>
+    <label for="th-preview-link">Готовая ссылка</label>
+    <p id="th-preview-code" hidden></p>
+    <input id="th-preview-link" type="url" readonly spellcheck="false">
+    <div class="th-preview-choices">
+     <button class="th-nav th-primary" id="th-preview-copy" type="button">Скопировать</button>
+     <a class="th-nav" id="th-preview-open" target="_blank" rel="noopener">Открыть подарок</a>
+     <button class="th-nav" id="th-preview-revoke" type="button" hidden>Отозвать ссылку</button>
+    </div>
+   </div>
+  </section>
+</aside>
+<main id="th-main" class="th-wrap">
+<section class="th-hero" id="th-cover" aria-labelledby="th-title">
+ <div class="th-copy">
+ <p class="th-kicker" id="th-kicker"><i></i> ОРИГИНАЛЬНЫЙ КОРОТКИЙ ФИЛЬМ</p>
+ <h1 id="th-title">Если бы ты<br><em>знала<span>…</span></em></h1>
+ <p id="th-intro">Я хотел сказать это вслух. Но начал с одной строки кода.</p>
+ <div class="th-actions">
+  <button type="button" class="th-btn th-primary" id="th-play"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="m9 5 10 7-10 7z"/></svg><span id="th-play-label">Смотреть фильм</span></button>
+  <button type="button" class="th-btn" id="th-create">Собрать свой</button>
+ </div>
+ <p class="th-meta" id="th-demo-meta">РЕЖИМ «ТЕРМИНАЛ» <span>·</span> ОКОЛО 40 СЕКУНД</p>
+ <form id="th-secret" class="gs-secret" hidden>
+   <label>Код открытия<input name="code" type="text" required minlength="12" maxlength="12" spellcheck="false" autocapitalize="none" autocomplete="off"></label>
+   <button class="th-btn th-primary" type="submit">Открыть подарок</button>
+ </form>
+ <p id="th-message" class="th-notice" role="status" hidden></p>
+ </div>
+ <figure class="th-poster" aria-hidden="true">
+  <div class="th-poster-top"><span id="th-codetag">ПИСЬМО.JS</span><span>ЛИЧНЫЙ АРХИВ</span></div>
+  <img id="th-poster-image" src="./assets/terminal-poster.svg" alt="" width="650" height="650" fetchpriority="high">
+  <figcaption><span><i></i> <span id="th-poster-label">СИГНАЛ НАЙДЕН</span></span><span>01 / 04</span></figcaption>
+ </figure>
+</section>
+<section class="th-quick" id="th-quick" aria-labelledby="th-quick-title" hidden>
+ <h1 id="th-quick-title">Подарок за минуту</h1>
+ <p>Добавь имя и фразу. Фото, если захочешь, сами встанут в отдельные сцены.</p>
+ <form id="th-quick-form">
+  <label>Для кого<input name="recipient" required maxlength="72" autocomplete="off" placeholder="Имя или обращение"></label>
+  <label>Что хочется сказать?<textarea name="line" required maxlength="145" rows="3" placeholder="Твоя фраза для последнего кадра"></textarea></label>
+  <label>До трёх фото <input name="photos" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple></label>
+  <p id="th-quick-existing" hidden>Этот подарок станет текущим черновиком. <a href="./terminal.html?studio=1&amp;start=blank">Открыть прежний черновик</a></p>
+  <p id="th-quick-status" class="th-notice" role="status" hidden></p>
+  <div class="th-actions">
+   <button type="submit" class="th-btn th-primary">Собрать и посмотреть</button>
+   <a href="./terminal.html?studio=1&amp;start=blank" class="th-btn">Полный редактор</a>
+  </div>
+ </form>
+</section>
+<section class="gp-studio" id="th-project-panel" aria-label="Текущий проект" hidden>
+ <div><strong id="th-project-title">Мои проекты</strong><p id="th-project-state" role="status"></p></div>
+ <div class="gp-actions">
+  <button type="button" id="th-project-retry" class="gp-button" hidden>Повторить сохранение</button>
+  <button type="button" id="th-project-copy" class="gp-button" hidden>Сохранить правки копией</button>
+  <a class="gp-button" id="th-project-list" href="./projects.html">К списку проектов</a>
+ </div>
+</section>
+<section class="th-workroom" id="th-workroom" hidden>
+ <div class="th-room-nav"><button class="th-nav" id="th-back" type="button">К обложке</button><span id="th-workmode">СЦЕНА / ПРЕДПРОСМОТР</span></div>
+ <div class="th-mobile-views" id="th-mobile-views" role="group" aria-label="Виды студии">
+  <button type="button" class="th-nav" id="th-mobile-edit" aria-controls="th-editor" aria-pressed="true">Редактор</button>
+  <button type="button" class="th-nav" id="th-mobile-film" aria-controls="th-film" aria-pressed="false">Просмотр</button>
+ </div>
+ <div id="th-editor" tabindex="-1" hidden></div>
+ <div id="th-side-caption"><span>Предпросмотр</span><a href="#th-editor">К монтажу</a></div>
+ <div id="th-film"></div>
+ <p id="th-playback" class="th-notice" role="status" hidden></p>
+</section>
+<noscript><p>Для фильма нужен JavaScript. Включи его и открой эту страницу ещё раз.</p></noscript>
+</main>
+<footer class="th-foot th-wrap" id="th-footer"><span>Личное кино. Не массовая открытка.</span><a href="./letters.html">Готовые письма</a></footer>
+<div id="th-opening" aria-label="Заставка письма"></div>
+</body></html>

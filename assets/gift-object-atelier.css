@@ -1,0 +1,67 @@
+/* Atelier scene and inspector. Other labs continue to use the shared layout. */
+.gla{background:radial-gradient(ellipse at 75% 15%,#512b3e56,transparent 50%),radial-gradient(ellipse at 8% 35%,#32274646,transparent 51%),#171018}
+.gla .gl-wrap{width:min(calc(100% - clamp(28px,6vw,94px)),1160px)}
+.gla .gla-header{min-height:58px;padding:5px 0}
+.gla-header .gl-brand span{color:#ffc5a8;margin-right:.4rem}
+.gla-header nav{gap:.28rem .7rem}
+.gla .gla-lead{margin:clamp(1.85rem,5.1vw,4.4rem) 0 1.45rem;display:grid;gap:.35rem}
+.gla .gla-lead .gl-kicker{margin:0 0 .2rem}
+.gla .gla-lead h1{font-size:clamp(3rem,8vw,6.4rem)}
+.gla-lead>p:last-child{color:#e6c9d5;margin:.55rem 0 0;line-height:1.45;max-width:50ch}
+.gla .gla-workbench{grid-template-columns:minmax(0,1.7fr) minmax(235px,1fr);border-color:#b6819458;border-radius:20px;background:#291f2a;box-shadow:0 28px 76px #09050b77}
+.gla .gl-object-showcase{align-self:stretch;display:flex;flex-direction:column;min-width:0;background:#1c1822}
+.gla-stage-top,.gla-stage-bottom{padding:.72rem clamp(.7rem,2vw,1.2rem);display:flex;align-items:center;gap:.5rem}
+.gla-stage-top{border-bottom:1px solid #bd8ca040;min-height:49px;color:#e4c4d5;font-size:.85rem}
+.gla-indicator{width:.5rem;aspect-ratio:1;border-radius:50%;background:#f1ae96;box-shadow:0 0 .8rem #f0aa91a0}
+.gla-stage-kind{margin-left:auto;border:1px solid #ce97ae61;border-radius:999px;padding:.22rem .52rem;color:#ffe3ed;font-size:.77rem}
+.gla .gl-object-preview{flex:1;min-height:clamp(260px,34vw,390px);height:auto;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#6d4751 0,#342a40 38%,#1a1825 74%)}
+.gla .gl-object-preview::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(to right,#dfacc31f 1px,transparent 1px),linear-gradient(to bottom,#dfacc31f 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(ellipse,#000a,transparent 82%)}
+.gla .gl-object-preview>.lgo-stage{position:absolute;inset:0}
+.gla-stage-bottom{justify-content:space-between;color:#fae1ec;border-top:1px solid #bd8ca040}
+.gla-stage-bottom strong{display:block;font:400 1.26rem/1.22 var(--letter-display,Georgia),serif}
+.gla-stage-bottom p{margin:.32rem 0 0;font-size:.81rem;color:#d9b7c8;line-height:1.4}
+.gla-pause{flex:none}
+.gla #gl-object-status{padding:0 clamp(.7rem,2vw,1.2rem) .68rem;margin:0;min-height:0}
+.gla .gla-controls{align-content:start;gap:.85rem;padding:clamp(.85rem,2.3vw,1.6rem);min-width:0;display:grid;background:linear-gradient(126deg,#382638,#261c29)}
+.gla-control-title h2,.gla-finishes h2{font:400 clamp(1.65rem,3.8vw,2.5rem)/1.03 var(--letter-display,Georgia),serif;letter-spacing:-.035em;margin:0;color:#fae5ee}
+.gla-model-fields{display:grid;gap:.7rem}
+.gla label{font-size:.91rem}
+.gla input,.gla select{min-width:0;min-height:44px}
+.gla-model-results{margin:0;color:#dfbbce;font-size:.84rem}
+.gla-pair{display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:.6rem}
+.gla .gl-render-choice{margin:0}
+.gla .gl-render-choice input{min-height:0;min-width:0}
+.gla #gl-open{border-radius:999px;margin-top:.24rem}
+.gla-finishes{padding:clamp(.9rem,3vw,1.9rem);border:1px solid #ae7d9456;border-radius:20px;background:#2c202c}
+.gla-finishes-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,.31fr);gap:1.15rem;align-items:start;margin-bottom:1rem}
+.gla-finishes-top>div>p:last-child{margin:.5rem 0 0;color:#dbb9cd;line-height:1.45}
+.gla-finish-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.53rem}
+.gla-finish{min-height:73px;text-align:left;color:#f9e2ed;background:#211923;border:1px solid #ac7a904b;border-radius:13px;display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:.55rem;padding:.5rem .63rem;cursor:pointer;font:inherit}
+.gla-finish:hover{border-color:#ffc1d0b8;background:#392437}
+.gla-finish[aria-pressed="true"]{background:#422e42;border-color:#fac4d7}
+.gla-finish-orb{width:23px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 33% 29%,#fff3,var(--gla-swatch,#dd9aa7) 44%,#171019 100%);border:1px solid #eec9d479;display:block}
+.gla-finish-info{min-width:0;display:grid;gap:.15rem;overflow-wrap:anywhere}
+.gla-finish-info strong{font-size:.91rem;font-weight:630;line-height:1.2}
+.gla-finish-info small{font-size:.77rem;color:#dfb9cf;line-height:1.2}
+.gla-finish-bottom{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.7rem;font-size:.87rem;color:#e2bbce}
+.gla-finish-status{font-size:.86rem;color:#f0cadb;margin:.55rem 0 0;min-height:1.3em}
+.gla-extras{margin:1.6rem 0 3rem}
+.gla-extras summary{cursor:pointer;color:#e5c5d5;padding:.6rem 0}
+.gla-extras .gl-archive{margin:0}
+@media(max-width:700px){.gla .gla-workbench{grid-template-columns:1fr}.gla .gl-object-preview{min-height:clamp(226px,63vw,340px)}.gla .gla-controls{border-top:1px solid #bd8ca040}.gla-finish-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:395px){.gla .gla-header nav{gap:.2rem}.gla-header a{padding:0 2px}.gla-finishes-top{grid-template-columns:1fr;gap:.7rem}.gla-finish{grid-template-columns:18px minmax(0,1fr);gap:.32rem;padding:.4rem}.gla-finish-orb{width:17px}}
+
+.gla-workbench{scroll-margin-top:.7rem}.gla-finish-bottom a{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:.15rem .3rem}.gla-finish-bottom{flex-wrap:wrap}
+
+.gla-render-extra{border:1px solid #aa789058;border-radius:.8rem;background:#241b2a}
+.gla-render-extra summary{display:flex;flex-wrap:wrap;gap:.22rem .55rem;justify-content:space-between;align-items:center;padding:.48rem .65rem;min-height:44px;color:#ffe3ec;cursor:pointer;list-style:none;border-radius:.7rem;font-size:.9rem}
+.gla-render-extra summary::-webkit-details-marker{display:none}
+.gla-render-extra summary span:first-child::before{content:'+';display:inline-block;width:1.08em;margin-right:.25rem;color:#f4b3bf}
+.gla-render-extra[open] summary span:first-child::before{content:'−'}
+.gla-render-extra summary small{font-size:.77rem;color:#e4becd;text-align:end}
+.gla-render-groups{display:grid;gap:.65rem;padding:0 .58rem .7rem}
+.gla .gla-extra-choice{grid-template-columns:repeat(2,minmax(0,1fr));gap:.36rem}
+.gla .gla-extra-choice legend{font-size:.81rem;color:#e0b7ca;margin-bottom:.34rem}
+.gla .gla-extra-choice span{line-height:1.2;overflow-wrap:anywhere}
+.gla-stage-kind{max-width:55%;overflow-wrap:anywhere;text-align:center}
+@media(max-width:435px){.gla-header nav a{min-height:40px}.gla-header nav{gap:0 .28rem}.gla-header .gl-brand{min-width:0}.gla-header nav{max-width:52%}.gla-stage-top{align-items:center}}

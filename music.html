@@ -1,0 +1,18 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#150e17"><meta name="referrer" content="no-referrer"><meta name="description" content="Оригинальная музыка для личных писем и видео."><title>Музыкальная коллекция · Если бы ты знала</title><link rel="icon" href="./assets/favicon.svg"><link rel="manifest" href="./app.webmanifest"><link rel="stylesheet" href="./assets/gift-labs.css"><script defer src="./assets/gift-catalog.js"></script><script defer src="./assets/gift-labs.js"></script><script defer src="./assets/gift-spotify.js"></script><script defer src="./assets/gift-pwa.js"></script><link rel="stylesheet" href="./assets/gift-type-v18.css">
+</head>
+<body class="gl" data-lab="music">
+<header class="gl-wrap gl-header"><a href="./" class="gl-brand">♡ Если бы ты знала</a><nav aria-label="Разделы"><a href="./objects.html">3D-ателье</a><a href="./terminal.html?studio=1">Студия</a></nav></header>
+<main class="gl-wrap"><div class="gl-lead"><p class="gl-kicker">Оригинальные инструменталы</p><h1>Коллекция <em>звука</em></h1><p>Послушай, выбери настроение и возьми трек за основу. Встроенные композиции можно сохранить в письме, HTML и видео.</p></div>
+<section class="gl-filter" aria-label="Настроение"><label>Настроение <select id="gl-mood"><option value="">Все</option><option value="tender">Нежное</option><option value="night">Атмосфера</option><option value="cinema">Кино</option><option value="bright">Светлое</option></select></label><label>Поиск <input id="gl-search" type="search" placeholder="Например, снег" autocomplete="off"></label></section>
+<p id="gl-status" class="gl-status" role="status"></p><div id="gl-tracks" class="gl-tracks"></div>
+<section class="gl-spotify" aria-labelledby="gl-spotify-heading">
+  <p class="gl-kicker">Слушать отдельно</p><h2 id="gl-spotify-heading">Найти трек в Spotify</h2>
+  <p>Ищи по названию в Spotify или вставь ссылку на трек для отдельного прослушивания. Для звука в подарке выбери инструментал выше или добавь свой разрешённый аудиофайл в студии.</p>
+  <div class="gl-spotify-forms">
+    <form id="gl-spotify-search"><label>Название или артист<input id="gl-spotify-name" type="search" maxlength="120" placeholder="Название песни" required></label><button type="submit">Искать в Spotify</button></form>
+    <form id="gl-spotify-listen"><label>Ссылка на трек<input id="gl-spotify-url" type="url" maxlength="512" placeholder="https://open.spotify.com/track/…" required></label><button type="submit">Открыть плеер</button></form>
+  </div>
+  <p id="gl-spotify-status" role="status"></p><div id="gl-spotify-player"></div>
+</section>
+<noscript><p>Чтобы прослушать коллекцию, включи JavaScript.</p></noscript></main>
+</body></html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#150e17"><meta name="referrer" content="no-referrer"><meta name="description" content="26 авторских историй, миксер оформления и онлайн-редактор интерактивных подарков."><title>Галерея писем · Если бы ты знала</title><link rel="manifest" href="./app.webmanifest"><link rel="icon" href="./assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./assets/style.css"><link rel="stylesheet" href="./assets/gift-gallery.css"><link rel="stylesheet" href="./assets/gift-edition.css"><script defer src="./assets/gift-presets.js"></script><script defer src="./assets/gift-gallery-mixes.js"></script><script defer src="./assets/gift-gallery.js"></script><script defer src="./assets/gift-pwa.js"></script><link rel="stylesheet" href="./assets/gift-type-v18.css">
+</head>
+<body class="ge">
+<a class="ge-skip" href="#ge-main">К содержанию</a>
+<header class="ge-header ge-wrap">
+ <a class="ge-brand" href="./"><span class="ge-brandmark" aria-hidden="true">✦</span><span>Если бы ты знала<span class="ge-brand-sub">Студия личных писем</span></span></a>
+ <nav class="ge-nav" aria-label="Основная навигация"><a href="./collection.html" aria-current="page">Галерея</a><a class="ge-classic-nav" href="./classic.html">Классика</a><a class="ge-btn ge-quiet" href="./terminal.html?studio=1">Открыть студию</a></nav>
+</header>
+<main id="ge-main" class="ge-wrap">
+<section class="gg-section gg-collection ge-collection" aria-labelledby="gg-heading">
+ <div class="ge-collection-head gg-heading">
+  <div><p class="gg-eyebrow">Галерея · 26 отправных точек</p><h1 id="gg-heading">Как сказать <em>важное?</em></h1><p>Посмотри готовый фильм. Если он тебе близок, открой шаблон в редакторе и добавь ваши детали.</p></div>
+  <div class="ge-orbit" aria-hidden="true">✦</div>
+ </div>
+ <section class="gg-tools" aria-label="Найти шаблон">
+  <div class="gg-search-row">
+   <label for="gg-search"><span>Найти по названию или теме</span><input id="gg-search" type="search" placeholder="Луна, день рождения, расстояние…" autocomplete="off"></label>
+   <button id="gg-random" type="button" class="btn secondary">Случайное демо</button>
+  </div>
+  <div class="gg-filters" id="gg-filters" role="group" aria-label="Разделы"></div>
+ </section>
+ <section class="gg-mixer" id="gg-mixer" aria-labelledby="gg-mix-heading" hidden>
+  <div class="gg-mix-head"><div><p class="gg-eyebrow">ЛАБОРАТОРИЯ ОФОРМЛЕНИЯ</p><h2 id="gg-mix-heading">Миксер вариантов</h2><p><strong id="gg-mix-count">624</strong> сочетания: 26 авторских историй и 24 готовых оформления. Меняются палитра, 3D-рисунок, анимация, фон, наклейка и вступление. Текст истории остаётся прежним.</p></div></div>
+  <div class="gg-mix-controls"><label for="gg-mix-story"><span>История для варианта</span><select id="gg-mix-story"></select></label><button id="gg-mix-new" type="button" class="btn secondary">Новый вариант</button></div>
+  <div id="gg-mix-result" class="gg-mix-result" aria-live="polite"></div>
+ </section>
+ <p id="gg-result-count" class="gg-count" role="status"></p>
+ <div class="gg-cards" id="gg-cards"></div>
+ <noscript><p>Для галереи нужен JavaScript. <a href="./classic.html">Открыть классическую версию</a></p></noscript>
+</section>
+</main>
+<footer class="ge-footer ge-wrap"><a href="./">На главную</a><a href="./classic.html">Классическая мастерская</a></footer>
+</body></html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f4ef">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Собери подарок из ваших общих моментов. Посмотри короткие истории, добавь свои фото, голос и письмо.">
+<title>Если бы ты знала · Студия личных писем</title>
+<link rel="manifest" href="./app.webmanifest">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/style.css">
+<link rel="stylesheet" href="./assets/gift-gallery.css">
+<link rel="stylesheet" href="./assets/gift-edition.css">
+<link rel="stylesheet" href="./assets/gift-type-v18.css">
+<link rel="stylesheet" href="./assets/gift-home.css">
+<link rel="stylesheet" href="./assets/gift-interface.css">
+<script src="./assets/gift-route.js"></script>
+<script src="./assets/gift-interface.js"></script>
+<script defer src="./assets/gift-letter-afterhours.js"></script>
+<script defer src="./assets/gift-letter-scripts.js"></script>
+<script defer src="./assets/gift-presets.js"></script>
+<script defer src="./assets/gift-gallery.js"></script>
+<script defer src="./assets/gift-home-start.js"></script>
+<script defer src="./assets/gift-moments.js"></script>
+<script defer src="./assets/gift-home-demo.js"></script>
+<script defer src="./assets/gift-pwa.js"></script>
+</head>
+<body class="ge ge-home">
+<a class="ge-skip" href="#ge-main">К содержанию</a>
+<header class="ge-header ge-wrap">
+ <a class="ge-brand" href="./"><span class="ge-brandmark" aria-hidden="true">✦</span><span>Если бы ты знала</span></a>
+ <nav class="ge-nav" aria-label="Основная навигация">
+  <a href="./projects.html">Мои проекты</a>
+  <a href="./letters.html">Письма</a>
+  <a href="./postcards.html">Открытки</a>
+  <a href="#ge-library">Материалы</a>
+ </nav>
+ <details class="ge-appearance" id="ge-appearance" hidden>
+  <summary>Вид сайта</summary>
+  <div class="ge-appearance-menu">
+   <p id="ge-interface-current" aria-live="polite"></p>
+   <label>Оформление главной<select id="ge-interface-select"></select></label>
+   <label class="ge-interface-check"><input type="checkbox" id="ge-interface-lock"> Закрепить этот вид</label>
+   <button type="button" class="ge-btn ge-quiet" id="ge-interface-next">Другой вариант</button>
+  </div>
+ </details>
+</header>
+<main id="ge-main" class="ge-wrap">
+ <section class="ge-home-hero" aria-labelledby="ge-title">
+  <div class="ge-home-copy">
+   <h1 id="ge-title">Ваши моменты в&nbsp;письме</h1>
+   <p class="ge-home-deck">Вспомни какой-нибудь ваш день. Добавь фото, пару своих слов и конверт на потом.</p>
+   <div class="ge-actions">
+    <a class="ge-btn ge-primary" href="./projects.html" id="ge-write">Создать подарок</a>
+    <a class="ge-btn ge-quiet" href="#ge-moments">Все моменты</a>
+   </div>
+   <p class="ge-draft-note" id="ge-draft-note" hidden><a href="./terminal.html?studio=1&amp;start=blank" id="ge-legacy-draft">Открыть прежний черновик</a></p>
+  </div>
+  <div class="ge-example" id="ge-example" aria-label="Пример подарка">
+   <figure class="ge-example-cover" id="ge-example-cover">
+    <img id="ge-example-image" src="./assets/gift-moment-kitchen.webp" width="1200" height="800" alt="" fetchpriority="high">
+    <figcaption>
+     <p class="ge-example-title" id="ge-example-title" aria-live="polite">Тост с вареньем</p>
+     <p class="ge-example-note" id="ge-example-note">Суббота, когда можно было никуда не спешить.</p>
+     <div class="ge-example-actions">
+      <a href="./terminal.html?demo=moment-jam-toast" id="ge-example-play">
+       <span aria-hidden="true">▷</span> Смотреть пример <time id="ge-example-length" datetime="PT23S">0:23</time>
+      </a>
+      <button type="button" id="ge-example-next" hidden>Другой момент</button>
+     </div>
+    </figcaption>
+   </figure>
+   <div class="ge-example-film" id="ge-example-film" hidden>
+    <div class="ge-example-toolbar">
+     <span id="ge-example-film-title"></span>
+     <div>
+      <a id="ge-example-full" href="./terminal.html?demo=moment-jam-toast">На весь экран</a>
+      <button type="button" id="ge-example-film-next">Другой момент</button>
+      <button type="button" id="ge-example-close">Закрыть</button>
+     </div>
+    </div>
+    <div id="ge-example-player"></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="ge-start" aria-labelledby="ge-start-title">
+  <h2 id="ge-start-title">С чего начать</h2>
+  <div class="ge-start-grid">
+   <a class="ge-start-card" href="./terminal.html?studio=1&amp;quick=1">
+    <span class="ge-start-icon" aria-hidden="true">♡</span>
+    <strong>Собрать за минуту</strong>
+    <span>Имя, одна личная фраза и до трёх фотографий.</span>
+   </a>
+   <a class="ge-start-card" href="./letters.html">
+    <span class="ge-start-icon" aria-hidden="true">Aa</span>
+    <strong>Взять готовое письмо</strong>
+    <span>Открой пример и замени слова своими.</span>
+   </a>
+   <a class="ge-start-card" href="./terminal.html?studio=1&amp;start=blank&amp;photos=1">
+    <span class="ge-start-icon" aria-hidden="true">▧</span>
+    <strong>Собрать фильм из фото</strong>
+    <span>Разложи до пяти снимков по сценам.</span>
+   </a>
+   <a class="ge-start-card" href="./postcards.html">
+    <span class="ge-start-icon" aria-hidden="true">✿</span>
+    <strong>Сделать GIF-открытку</strong>
+    <span>Выбери анимацию и добавь подпись.</span>
+   </a>
+  </div>
+ </section>
+
+ <section class="ge-moments" id="ge-moments" aria-labelledby="ge-moments-title">
+  <h2 id="ge-moments-title">Маленькие истории</h2>
+  <p class="ge-moments-intro">Здесь можно узнать что-то своё, а потом заменить детали на ваши.</p>
+  <div class="ge-moments-filters" id="ge-moments-filters" role="group" aria-label="Выбрать настроение" hidden>
+   <button type="button" data-group="" aria-pressed="true">Все</button>
+   <button type="button" data-group="chance" aria-pressed="false">Так вышло</button>
+   <button type="button" data-group="home" aria-pressed="false">Тепло дома</button>
+   <button type="button" data-group="together" aria-pressed="false">Просто вдвоём</button>
+  </div>
+  <div class="ge-moments-grid" id="ge-moments-grid"></div>
+  <p id="ge-moments-status" class="ge-sr-only" role="status"></p>
+  <button class="ge-btn ge-quiet" type="button" id="ge-moments-more" hidden>Показать все моменты</button>
+  <noscript>
+   <a href="./terminal.html?demo=moment-under-awning">Переждём здесь</a>
+   <a href="./terminal.html?demo=moment-mandarin">Первый мандарин</a>
+   <a href="./terminal.html?demo=moment-long-way">Пойдём через парк?</a>
+   <a href="./terminal.html?demo=evening">Помнишь тот вечер?</a>
+  </noscript>
+ </section>
+
+ <section class="gg-section ge-samples" id="ge-ideas" aria-labelledby="gg-heading">
+  <div class="gg-heading">
+   <div><h2 id="gg-heading">Готовые истории</h2><p>Для признания, встречи или письма на расстоянии.</p></div>
+   <a class="ge-btn ge-quiet" href="./gallery.html">Все примеры</a>
+   <a class="ge-btn ge-quiet" href="./terminal.html?demo=two-sides">История с конвертами</a>
+  </div>
+  <div class="gg-cards" id="gg-cards" data-limit="3"></div>
+  <noscript><p><a href="./classic.html">Открыть классическую версию</a></p></noscript>
+ </section>
+
+ <section class="ge-library" id="ge-library" aria-labelledby="ge-library-title">
+  <h2 id="ge-library-title">Материалы для подарка</h2>
+  <nav aria-label="Материалы для подарка">
+   <a href="./music.html">Музыка</a>
+   <a href="./poetry.html">Стихи</a>
+   <a href="./objects.html">3D-ателье</a>
+  </nav>
+ </section>
+</main>
+<footer class="ge-footer ge-wrap">
+ <div class="ge-home-footer-tools"><a href="./classic.html">Классическая мастерская</a><a href="./collection.html">Оригинальная галерея</a><button type="button" id="gift-install">На главный экран</button><p id="gift-install-hint" role="status" hidden></p></div>
+</footer>
+</body>
+</html>

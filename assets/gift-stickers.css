@@ -1,0 +1,2 @@
+.gift-sticker{position:absolute;inset:auto 12px 22px auto;z-index:3;width:clamp(48px,12%,86px);height:auto;pointer-events:none;user-select:none;filter:drop-shadow(0 0 8px #be789983)}
+@media(max-width:460px){.gift-sticker{bottom:15px;right:6px;width:51px}}

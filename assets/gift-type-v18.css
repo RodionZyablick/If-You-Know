@@ -1,0 +1,16 @@
+/* Local Latin and Cyrillic typography. */
+@font-face{font-family:Golos Text;src:url("./golos-text.woff") format("woff");font-style:normal;font-weight:400 900;font-display:swap}
+@font-face{font-family:Literata;src:url("./literata.woff") format("woff");font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:Literata;src:url("./literata-italic.woff") format("woff");font-style:italic;font-weight:500;font-display:swap}
+:root{--letter-display:Literata,Georgia,serif;--letter-ui:Golos Text,system-ui,-apple-system,"Segoe UI",sans-serif;font-family:var(--letter-ui)}
+body,button,input,select,textarea{font-family:var(--letter-ui)}
+:where(button,input,select,textarea):focus-visible{outline-offset:3px}
+:is(.ge-brand,.gl-brand,.pc-back,.th-brand,.gl-header .gl-brand){font-family:var(--letter-display);font-weight:400;letter-spacing:-.02em}
+.ge-home .ge-nav a,.ge .ge-btn,.gl-deck,.pc-controls,.th-copy>p,.td-shell{font-family:var(--letter-ui)}
+:is(.ge .gg-heading h2,.ge .gg-card h3,.ge .ge-copy h1,.gl h1,.gl-hero h1,.gl-find h2,.gl-card-title,.gl-spotify h2,.gl-archive h2,.pc-intro h1,.pc-controls h2,.pc-collection h2,.th-copy h1,.th-copy h1 em,.td-shell h3,.td-heading h2){font-family:var(--letter-display);font-weight:400}
+:is(.gl h1,.gl-hero h1,.pc-intro h1,.th-copy h1){letter-spacing:-.055em;text-wrap:balance;line-height:.99}
+.th-hero[data-edition]:not([data-edition=terminal]) h1{font-family:var(--edition-title,var(--letter-display))}
+.ge-home .ge-nav a,.gl-nav nav a,.gl-header nav a{letter-spacing:0}
+.gl-card-deck,.pc-note,.td-help{line-height:1.55}
+.gl-reader .gl-letter-scene p{line-height:1.65}
+@media(max-width:720px){.gl .gl-header nav{gap:.25rem .6rem}.th-copy #th-intro{font-size:1rem}.gl-card-title{line-height:1.17}}

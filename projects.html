@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#161015">
+<meta name="robots" content="noindex, nofollow">
+<title>Мои проекты · Если бы ты знала</title>
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/gift-projects.css">
+<script defer src="./assets/gift-catalog.js"></script>
+<script defer src="./assets/gift-film-editions.js"></script>
+<script defer src="./assets/gift-letter-custom.js"></script>
+<script defer src="./assets/gift-story-data.js"></script>
+<script defer src="./assets/gift-moments.js"></script>
+<script defer src="./assets/gift-vault.js"></script>
+<script defer src="./assets/gift-projects.js"></script>
+</head>
+<body class="gp-page">
+<header class="gp-header gp-wrap">
+  <a class="gp-brand" href="./"><span aria-hidden="true">♡</span> Если бы ты знала</a>
+  <a class="gp-link" href="./terminal.html?demo=two-sides">Пример подарка</a>
+</header>
+<main class="gp-wrap">
+  <section class="gp-hero" aria-labelledby="gp-heading">
+    <div class="gp-hero-copy">
+      <h1 id="gp-heading">Мои проекты</h1>
+      <p>У каждого подарка свой черновик. Текст, фотографии и голос сохраняются в этом браузере.</p>
+      <div class="gp-actions">
+        <a class="gp-button gp-primary" href="#gp-new">Новый проект</a>
+        <button class="gp-button" id="gp-import" type="button">Импортировать .gift.json</button>
+        <input id="gp-file" type="file" accept=".gift.json,.json,application/json" hidden>
+      </div>
+    </div>
+    <figure class="gp-hero-art" aria-hidden="true">
+      <img src="./assets/gift-view-steps.webp" width="1200" height="800" alt="" fetchpriority="high">
+    </figure>
+  </section>
+  <section class="gp-section" aria-labelledby="gp-saved-heading">
+    <h2 id="gp-saved-heading">Черновики</h2>
+    <p class="gp-status" id="gp-status" role="status">Загружаю проекты…</p>
+    <div class="gp-cards" id="gp-list"></div>
+    <details class="gp-archive" id="gp-archive" hidden>
+      <summary>Архив <span id="gp-archive-count"></span></summary>
+      <div class="gp-cards" id="gp-archived"></div>
+    </details>
+    <details class="gp-archive" id="gp-older">
+      <summary>Черновики из прежних версий</summary>
+      <div class="gp-older">
+        <p>Открой прежний черновик и нажми «Сохранить как проект» в студии. Если когда-то сохранял полную копию, сначала восстанови её в разделе «Проект и резервные копии».</p>
+        <a class="gp-link" href="./terminal.html?studio=1&amp;start=blank">Прежняя студия</a>
+        <a class="gp-link" href="./terminal.html?studio=1&amp;story=1">Прежний черновик истории</a>
+      </div>
+    </details>
+  </section>
+  <section id="gp-new" class="gp-section" aria-labelledby="gp-new-heading">
+    <h2 id="gp-new-heading">Новый проект</h2>
+    <form id="gp-create" class="gp-create">
+      <label class="gp-name">Название для тебя<input name="name" autocomplete="off" maxlength="80" placeholder="Например, наш декабрь"></label>
+      <fieldset class="gp-formats">
+        <legend>С чего начать?</legend>
+        <label class="gp-choice"><input type="radio" name="format" value="letter" checked><span><strong>Письмо</strong><small>Чистый лист, обложка и конверты.</small></span></label>
+        <label class="gp-choice"><input type="radio" name="format" value="album"><span><strong>Фотоальбом</strong><small>Страницы из ваших снимков и коротких подписей.</small></span></label>
+        <label class="gp-choice"><input type="radio" name="format" value="film"><span><strong>Короткометражка</strong><small>Последовательность кадров с автопоказом.</small></span></label>
+        <label class="gp-choice"><input type="radio" name="format" value="quest"><span><strong>Квест</strong><small>Главы с подсказками и личными вопросами.</small></span></label>
+        <label class="gp-choice gp-template" id="gp-moment-template" hidden><input type="radio" name="format" value="moment" disabled><span><strong></strong><small></small></span></label>
+        <label class="gp-choice gp-template"><input type="radio" name="format" value="template"><span><strong>«То, чего ты не знала»</strong><small>Готовая история с двумя сторонами одного вечера. Любую сцену можно переписать.</small></span></label>
+      </fieldset>
+      <button class="gp-button gp-primary" type="submit">Открыть редактор</button>
+      <p class="gp-status" id="gp-create-status" role="status"></p>
+    </form>
+  </section>
+  <noscript><p>Чтобы сохранить проект в браузере, включи JavaScript. <a class="gp-link" href="./terminal.html">Открыть классическую студию</a></p></noscript>
+</main>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#100a10"><meta name="referrer" content="no-referrer"><meta name="description" content="Интерактивное письмо о любви. Посмотри историю или собери свою и отправь ссылкой."><title>Если бы ты знала</title><link rel="icon" href="./assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./assets/style.css"><link rel="stylesheet" href="./assets/cinema.css"><script defer src="./assets/share.js"></script><script defer src="./assets/templates.js"></script><script defer src="./assets/music.js"></script><script defer src="./assets/portable.js"></script><script defer src="./assets/app.js"></script><script defer src="./assets/studio.js"></script></head>
+<body>
+<header class="mast wrap"><a class="brand" href="./" id="brand-home"><span class="brand-heart" aria-hidden="true">♡</span><span>Если бы ты знала<span class="brand-sub">ИНТЕРАКТИВНОЕ ПИСЬМО</span></span></a><button type="button" class="navbtn" id="nav-create">Собрать своё письмо <span aria-hidden="true">✦</span></button></header>
+<main class="wrap">
+<section class="hero" id="welcome" aria-labelledby="hero-title">
+  <div class="hero-copy"><div class="eyebrow"><i></i><span id="dedication">КОЕ-ЧТО ЛИЧНОЕ</span></div><h1 id="hero-title">Если бы ты<br><em>знала<span>…</span></em></h1><p id="intro">Есть вещи, которые трудно сказать вслух. Я попробую рассказать их строчками кода.</p>
+  <div class="hero-actions"><button class="btn primary" id="play" type="button"><span class="play-icon" aria-hidden="true">▷</span> <span id="play-label">Открыть письмо</span></button><button class="btn secondary" id="create" type="button">Сделать своё</button></div>
+  <div class="micro"><span>6 СЦЕНАРИЕВ</span><b>✦</b><span>ПОДАРОК ПО ССЫЛКЕ</span></div></div>
+  <div class="art-panel" aria-hidden="true"><div class="art-head"><span>ЛИЧНЫЙ АРХИВ</span><span>01 / ∞</span></div><img src="./assets/letter-art.svg" alt="" width="600" height="540" fetchpriority="high"><div class="art-foot"><span>СОЗВЕЗДИЕ НА ДВОИХ</span><span>♡</span></div></div>
+</section>
+<section id="stage" class="stage" hidden aria-labelledby="chapter">
+  <div class="film-scrim" aria-hidden="true"></div><div class="scene-top"><button type="button" id="home" class="textbtn">К обложке</button><p id="chapter-num" class="eyebrow">ГЛАВА 01 / 04</p><button class="textbtn" type="button" id="sound" aria-pressed="false">♫ <span>Звук</span></button></div>
+  <div class="scene-inner"><div class="scene-script">
+    <p class="code-caption"><span class="code-dot"></span> письмо.js <span class="code-tag">/ ЛИЧНОЕ</span></p>
+    <div class="code-lines" id="lines" aria-hidden="true"></div>
+    <h2 class="scene-heading" id="chapter" tabindex="-1"></h2><p id="scene-prose" class="scene-prose"></p>
+  </div><div class="shot-art"><img id="scene-photo" class="scene-photo" alt="" hidden><div id="scene-art" class="scene-art" aria-hidden="true"></div></div></div>
+  <div class="film-hud"><button type="button" id="film-pause" class="textbtn" aria-pressed="false">Пауза показа</button><div class="film-progress" id="film-progress" aria-hidden="true"><span></span></div><span id="film-status" class="film-status">КИНОРЕЖИМ</span></div>
+  <div class="scene-bottom"><div class="steps" id="steps" aria-label="Главы письма"></div><div class="stage-actions"><button type="button" id="prev" class="btn secondary">Назад</button><button type="button" id="next" class="btn primary">Дальше</button></div></div>
+  <p id="audio-msg" class="help audio-warning" role="status" hidden></p>
+</section>
+<section class="editor" id="editor" hidden aria-labelledby="editor-title">
+ <div class="editor-head"><div><div class="eyebrow"><i></i> МАСТЕРСКАЯ ПИСЕМ</div><h2 id="editor-title" tabindex="-1">Собери письмо</h2><p>Выбери повод, настрой настроение и добавь то, что знаешь о ней только ты.</p></div><button type="button" class="textbtn" id="editor-close">Закрыть</button></div>
+ <div class="studio-grid">
+ <form id="gift-form">
+  <fieldset><legend>01 <span>С чего начать</span></legend>
+   <div id="template-list" class="template-list"></div>
+  </fieldset>
+  <fieldset><legend>02 <span>Ваши слова</span></legend>
+   <div class="two"><label>Кому<input name="to" placeholder="Имя или обращение" maxlength="72" autocomplete="off"></label><label>От кого<input name="from" placeholder="Твоё имя" maxlength="72" autocomplete="off"></label></div>
+   <label>Ваш момент<textarea name="memory" rows="2" placeholder="Например, как мы заблудились в любимом городе…" maxlength="200"></textarea></label>
+   <div class="two"><label>Язык письма<select name="language"><option value="ru">Русский</option><option value="uk">Українська</option><option value="en">English</option><option value="it">Italiano</option><option value="es">Español</option></select></label><label>Настроение<select name="mood"><option value="tender">Нежное</option><option value="bright">Радостное</option><option value="nostalgic">С лёгкой грустью</option><option value="cinematic">Кинематографичное</option></select></label></div>
+   <div class="draft-head"><label for="final-text">Последние строки</label><button class="mini" type="button" id="generate">✦ Предложить текст</button></div>
+   <textarea id="final-text" name="message" aria-label="Последние строки" rows="3" placeholder="Самое важное, что хочется сказать именно ей." maxlength="440"></textarea><p id="draft-status" class="help" aria-live="polite"></p>
+  </fieldset>
+  <fieldset><legend>03 <span>Кадр и музыка</span></legend>
+   <div id="background-list" class="background-list" role="group" aria-label="Фон письма"></div>
+   <div class="two"><label>Палитра<select name="theme"><option value="rose">Тёплый бордо</option><option value="midnight">Полночный синий</option></select></label><label>Темп анимации<select name="pace"><option value="slow">Медленный</option><option value="normal" selected>Средний</option><option value="fast">Быстрый</option></select></label></div>
+   <div class="two"><label>Оформление сцены<select name="finish"><option value="glass">Матовое стекло</option><option value="film">Киноплёнка</option><option value="ink">Чистый код</option></select></label><label>Акцент сцены<input type="color" name="accent" value="#f7a9be"></label></div><label>Что услышит получатель<select name="track"><option value="original">Тихие строки · фортепиано</option><option value="quiet">Далёкий свет · эмбиент</option><option value="bright">После дождя · лёгкая мелодия</option><option value="none">Без музыки</option></select></label>
+   <label class="filebox"><span>Можно примерить свою песню</span><input id="local-song" type="file" accept="audio/*,.mp3,.m4a,.ogg,.wav,.flac,.aac"></label>
+   <p id="song-status" class="help" role="status">Своя музыка играет в предпросмотре и в скачанном файле. По обычной ссылке играет трек из каталога или тишина.</p>
+   <label class="filebox"><span>Своё фото или референс для кадра</span><input id="local-photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+   <p id="photo-status" class="help" role="status">Фото видно в предпросмотре и можно включить в файл-подарок. В обычную ссылку оно не попадает.</p>
+  </fieldset>
+  <div class="editor-actions"><button class="btn secondary" type="button" id="preview">Смотреть как фильм</button></div>
+  <fieldset aria-describedby="privacy">
+   <legend>04 <span>Как подарить</span></legend>
+   <div class="delivery-choice">
+    <section class="delivery-route" aria-labelledby="link-title"><h3 id="link-title">Отправить ссылку</h3>
+    <p>Откроется на сайте. В ней будут текст, оформление и выбранный трек из каталога, но не твои файлы.</p>
+    <button class="btn primary" type="submit">Получить ссылку</button></section>
+    <section class="delivery-route" aria-labelledby="file-title"><h3 id="file-title">Отправить файл с фото и музыкой</h3>
+    <p>Скачай HTML и отправь как документ. Получателю нужно открыть его в браузере, а не в предпросмотре мессенджера.</p>
+    <div id="export-options" hidden><label class="check" id="include-song-label" hidden><input id="include-song" type="checkbox"> Вложить мою песню</label>
+    <label class="check" id="include-photo-label" hidden><input id="include-photo" type="checkbox"> Вложить моё фото</label></div>
+    <button class="btn secondary" type="button" id="portable" aria-describedby="portable-status">Скачать файл-подарок</button>
+    <p id="portable-status" class="help" role="status">Если не вложить свою песню, останется выбранный трек из каталога.</p></section>
+   </div>
+   <p id="privacy" class="privacy">Любой, у кого есть ссылка или файл, сможет прочитать письмо. Вложенные фото и музыку можно извлечь из HTML. Отправляй только тем, кому хочешь их показать.</p>
+   <div id="share-result" hidden><label for="gift-url">Ссылка на готовое письмо<input readonly id="gift-url" spellcheck="false"></label><button type="button" id="copy" class="btn secondary">Скопировать</button><a id="telegram" class="btn secondary" target="_blank" rel="noopener noreferrer">Выбрать чат в Telegram</a><p id="copy-status" role="status"></p></div>
+  </fieldset>
+ </form>
+ <aside class="live-wrap" aria-label="Живой предпросмотр"><div class="live-head"><span><i></i> ЖИВОЙ ПРЕДПРОСМОТР</span><span>01 / 04</span></div>
+ <div class="live-art" id="live-art"><img id="live-image" src="./assets/letter-art.svg" width="600" height="540" alt=""><div class="live-copy"><p id="live-who">КОЕ-ЧТО ЛИЧНОЕ</p><h3 id="live-title">Если бы ты знала…</h3><p id="live-memory" hidden></p><p id="live-text">Здесь появятся твои слова.</p><p id="live-from" hidden></p></div></div>
+ <p class="help live-tip">Меняй детали слева. Это окно покажет изменения сразу.</p></aside>
+ </div>
+</section>
+</main>
+<footer class="wrap footer"><span>♡ &nbsp; Сделано для слов, которые нелегко сказать.</span><span>ПИСЬМО, А НЕ ШАБЛОН ПРИЗНАНИЯ</span></footer>
+<audio id="score" preload="none" src="./assets/score.mp3"></audio>
+<noscript><div class="wrap"><p>Для анимации и персональных ссылок нужно включить JavaScript.</p></div></noscript>
+</body></html>

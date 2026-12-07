@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 540" fill="none">
+  <defs>
+    <linearGradient id="heart-light" x1="174" y1="147" x2="424" y2="397" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f6c0c6"/><stop offset=".43" stop-color="#e898a8"/><stop offset=".76" stop-color="#d26783"/><stop offset="1" stop-color="#f0abb8"/>
+    </linearGradient>
+    <linearGradient id="orbit-light" x1="135" y1="350" x2="485" y2="148" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#aa637d" stop-opacity=".15"/><stop offset=".55" stop-color="#e39aa8" stop-opacity=".8"/><stop offset="1" stop-color="#ba7188" stop-opacity=".28"/>
+    </linearGradient>
+    <radialGradient id="nebula">
+      <stop stop-color="#9e3456" stop-opacity=".27"/><stop offset=".6" stop-color="#66243e" stop-opacity=".13"/><stop offset="1" stop-color="#3e182d" stop-opacity="0"/>
+    </radialGradient>
+    <path id="heart" d="M300 205 C274 160 228 138 192 159 C151 183 151 226 170 259 C194 303 249 355 301 391 C339 361 398 313 424 264 C446 224 444 183 409 161 C373 137 327 160 300 205Z"/>
+  </defs>
+  <ellipse cx="300" cy="270" rx="242" ry="224" fill="url(#nebula)"/>
+  <g stroke="#bb738a" opacity=".4">
+    <circle cx="300" cy="270" r="204" stroke-width=".7" stroke-dasharray="1 7"/>
+    <circle cx="300" cy="270" r="178" stroke-width=".6" stroke-dasharray="2 9"/>
+    <path d="M96 270h408M300 67v406" stroke-width=".6" stroke-dasharray="2 8" opacity=".65"/>
+    <path d="M165 116a204 204 0 0 1 111-48m48 0a204 204 0 0 1 111 48m46 230a204 204 0 0 1-92 105m-178 0a204 204 0 0 1-92-105" stroke-width=".8"/>
+    <path d="M300 55v24m0 382v24M85 270h24m382 0h24M151 121l11 11m276 276 11 11m0-298-11 11M162 408l-11 11" stroke-width=".85"/>
+    <path d="M115 186v7m-3-3.5h6M484 347v7m-3 0v7m-3-10.5h12M103 368v7m-3-3.5h6M483 140v7m-3-3.5h6" stroke-width=".8"/>
+  </g>
+  <ellipse cx="303" cy="272" rx="232" ry="67" transform="rotate(-24 303 272)" stroke="url(#orbit-light)" stroke-width="1.1" stroke-dasharray="1.5 4"/>
+  <use href="#heart" stroke="#ca4d79" stroke-width="8" opacity=".11"/>
+  <use href="#heart" stroke="#d46682" stroke-width="3.7" opacity=".24"/>
+  <use href="#heart" stroke="url(#heart-light)" stroke-width="1.6"/>
+  <path d="M98 378c22 18 120 1 226-45 107-46 182-103 190-134" stroke="url(#orbit-light)" stroke-width="1.15"/>
+  <path d="M111 373c57 8 141-13 230-53 84-37 144-79 165-109" stroke="#c7788f" stroke-width=".65" opacity=".42" stroke-dasharray="1 5"/>
+  <g fill="#f4b6c3">
+    <circle cx="178" cy="360" r="2"/><circle cx="409" cy="287" r="2"/><circle cx="229" cy="167" r="1.5"/><circle cx="297" cy="205" r="1.25"/>
+    <circle cx="432" cy="116" r="1.45"/><circle cx="152" cy="309" r="1" opacity=".74"/><circle cx="395" cy="412" r="1.35" opacity=".7"/>
+    <circle cx="221" cy="405" r="1.35" opacity=".65"/><circle cx="354" cy="117" r="1.25" opacity=".7"/><circle cx="478" cy="288" r="1.1" opacity=".75"/>
+    <circle cx="120" cy="245" r="1" opacity=".5"/><circle cx="335" cy="421" r="1" opacity=".65"/><circle cx="500" cy="202" r="1.2" opacity=".8"/><circle cx="194" cy="121" r="1.25" opacity=".55"/>
+    <circle cx="259" cy="102" r=".82" opacity=".65"/><circle cx="447" cy="379" r="1" opacity=".6"/><circle cx="131" cy="337" r="1" opacity=".57"/><circle cx="488" cy="247" r="1" opacity=".6"/>
+  </g>
+  <g stroke="#e9a3b2" stroke-width="1" stroke-linecap="round">
+    <path d="M153 144v16m-8-8h16" opacity=".9"/><path d="M431 388v16m-8-8h16" opacity=".83"/><path d="M472 172v12m-6-6h12" opacity=".77"/>
+    <path d="M364 82v8m-4-4h8" opacity=".61"/><path d="M238 439v10m-5-5h10" opacity=".74"/>
+    <path d="M139 277v8m-4-4h8" opacity=".57"/>
+  </g>
+  <g stroke="#bd7088" stroke-width=".7" opacity=".63">
+    <path d="M144 153l26 26h20m240 217-25-25h-15M479 177h24l14-13M231 444h-20l-12-13" stroke-dasharray="2 3"/>
+    <circle cx="178" cy="360" r="5.5"/><circle cx="409" cy="287" r="5.5"/><circle cx="301" cy="391" r="4.5"/>
+    <path d="M66 113V94h19m449 19V94h-19M66 427v19h19m449-19v19h-19"/>
+    <path d="M71 98h5m-5 0v5m458-5h-5m5 0v5M71 442h5m-5 0v-5m458 5h-5m5 0v-5"/>
+  </g>
+</svg>

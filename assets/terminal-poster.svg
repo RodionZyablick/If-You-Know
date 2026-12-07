@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="650" viewBox="0 0 650 650" fill="none">
+<defs>
+ <radialGradient id="a"><stop stop-color="#51302d"/><stop offset=".58" stop-color="#221914"/><stop offset="1" stop-color="#100e12"/></radialGradient>
+ <linearGradient id="b" x1="105" x2="565" y1="155" y2="494" gradientUnits="userSpaceOnUse"><stop stop-color="#f2bd90"/><stop offset=".48" stop-color="#e7a17b"/><stop offset="1" stop-color="#8c5860"/></linearGradient>
+ <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 36V0h36" stroke="#eaccc3" stroke-opacity=".09"/></pattern>
+</defs>
+<path fill="url(#a)" d="M0 0h650v650H0z"/><path fill="url(#grid)" d="M0 0h650v650H0z"/>
+<g stroke="url(#b)" stroke-opacity=".45" transform="rotate(-13 325 325)"><ellipse cx="325" cy="325" rx="289" ry="94"/><ellipse cx="325" cy="325" rx="271" ry="142"/><circle cx="325" cy="325" r="207" stroke-dasharray="2 8"/><circle cx="325" cy="325" r="236" stroke-opacity=".34"/><path d="M36 325h578M325 89v472" stroke-dasharray="4 9"/></g>
+<g stroke="url(#b)" stroke-width="1.35" stroke-linejoin="round">
+<path d="M325 226 285 191 236 199 202 235 202 290 233 346 277 387 325 430 378 383 424 333 448 282 442 230 408 198 364 191 325 226Z"/>
+<path d="m202 235 73 16 50-25 54 25 63-21m-240 60 73-39 50 62 54-62 69 31M233 346l92-33 99 20m-147 54 48-74 53 70m-53 47v-117m-89-114 39 52 10-60m123 7-29 53-15-60"/>
+<path d="M325 207v-91m0 335v83m-146-244-63-14m349 7 68-19" stroke-dasharray="3 7"/>
+</g>
+<g fill="#ffcea8"><circle cx="325" cy="313" r="4"/><circle cx="202" cy="235" r="3"/><circle cx="277" cy="387" r="2.6"/><circle cx="448" cy="282" r="2.6"/><circle cx="104" cy="278" r="3"/><circle cx="538" cy="259" r="3"/><circle cx="325" cy="109" r="2.6"/><circle cx="325" cy="541" r="2.6"/><circle cx="502" cy="148" r="1.5"/><circle cx="120" cy="481" r="1.5"/><circle cx="474" cy="503" r="1.5"/></g>
+<g stroke="#eabf9e" stroke-opacity=".8"><path d="M57 103V57h46m444 0h46v46m0 444v46h-46m-444 0H57v-46"/><path d="M502 137v22m-11-11h22M120 472v18m-9-9h18"/></g>
+<g fill="#e4b795" font-family="monospace" font-size="12" letter-spacing="2"><text x="79" y="88">REC / 00:00</text><text x="79" y="572">FRAGMENT_01</text><text x="470" y="572">48° / 32°</text></g>
+</svg>
